@@ -1,25 +1,25 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // DOM elements
+  // DOM elements and initialization
   const activitiesList = document.getElementById("activities-list");
   const messageDiv = document.getElementById("message");
   const registrationModal = document.getElementById("registration-modal");
   const modalActivityName = document.getElementById("modal-activity-name");
   const signupForm = document.getElementById("signup-form");
   const activityInput = document.getElementById("activity");
-  const closeRegistrationModal = document.querySelector(".close-modal");
+  const closeRegistrationModal = document.querySelector(".close-modal"); // Close registration modal button
 
   // Search and filter elements
   const searchInput = document.getElementById("activity-search");
   const searchButton = document.getElementById("search-button");
   const categoryFilters = document.querySelectorAll(".category-filter");
-  const dayFilters = document.querySelectorAll(".day-filter");
+  const dayFilters = document.querySelectorAll(".day-filter"); // Day filter buttons
   const timeFilters = document.querySelectorAll(".time-filter");
 
   // Authentication elements
   const loginButton = document.getElementById("login-button");
   const userInfo = document.getElementById("user-info");
   const displayName = document.getElementById("display-name");
-  const logoutButton = document.getElementById("logout-button");
+  const logoutButton = document.getElementById("logout-button"); // Logout button
   const loginModal = document.getElementById("login-modal");
   const loginForm = document.getElementById("login-form");
   const closeLoginModal = document.querySelector(".close-login-modal");
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     sports: { label: "Sports", color: "#e8f5e9", textColor: "#2e7d32" },
     arts: { label: "Arts", color: "#f3e5f5", textColor: "#7b1fa2" },
     academic: { label: "Academic", color: "#e3f2fd", textColor: "#1565c0" },
-    community: { label: "Community", color: "#fff3e0", textColor: "#e65100" },
+    community: { label: "Community", color: "#fff3e0", textColor: "#e65100" }, // Community activities
     technology: { label: "Technology", color: "#e8eaf6", textColor: "#3949ab" },
   };
 
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let allActivities = {};
   let currentFilter = "all";
   let searchQuery = "";
-  let currentDay = "";
+  let currentDay = ""; // Current selected day for filtering
   let currentTimeRange = "";
 
   // Authentication state
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
       currentDay = activeDayFilter.dataset.day;
     }
 
-    // Initialize time filter
+    // Initialize time filter from active elements
     const activeTimeFilter = document.querySelector(".time-filter.active");
     if (activeTimeFilter) {
       currentTimeRange = activeTimeFilter.dataset.time;
